@@ -55,20 +55,20 @@ cd "$workdir"
 # Add Ninja binary (replacing PIP Ninja if exists)
 curl -sSL https://github.com/ninja-build/ninja/releases/latest/download/ninja-win.zip \
     -o ninja-win.zip
-unzip -q -o ninja-win.zip -d "$workdir"/python_standalone/Scripts
+7z x -y ninja-win.zip -o"$workdir"/python_standalone/Scripts
 rm ninja-win.zip
 
 # Add aria2 binary
 curl -sSL https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0-win-64bit-build1.zip \
     -o aria2.zip
-unzip -q aria2.zip -d "$workdir"/aria2
+7z x -y aria2.zip -o"$workdir"/aria2
 mv "$workdir"/aria2/*/aria2c.exe  "$workdir"/python_standalone/Scripts/
 rm aria2.zip
 
 # Add FFmpeg binary
 curl -sSL https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip \
     -o ffmpeg.zip
-unzip -q ffmpeg.zip -d "$workdir"/ffmpeg
+7z x -y ffmpeg.zip -o"$workdir"/ffmpeg
 mv "$workdir"/ffmpeg/*/bin/ffmpeg.exe  "$workdir"/python_standalone/Scripts/
 rm ffmpeg.zip
 

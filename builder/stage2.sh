@@ -24,7 +24,7 @@ mv  "$workdir"/python_standalone  "$workdir"/ComfyUI_Windows_portable/python_sta
 # Add MinGit (Portable Git)
 curl -sSL https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip \
     -o MinGit.zip
-unzip -q MinGit.zip -d "$workdir"/ComfyUI_Windows_portable/MinGit
+7z x -y MinGit.zip -o"$workdir"/ComfyUI_Windows_portable/MinGit
 rm MinGit.zip
 
 ################################################################################
