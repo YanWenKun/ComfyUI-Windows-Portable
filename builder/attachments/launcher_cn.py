@@ -139,7 +139,7 @@ def main():
     launch_tab.add_argument('--vram_headroom', 
                             metavar='保留显存', 
                             action='store_true',
-                            help='强制保留 0.5 GB 空闲显存， 更频繁触发模型卸载， 减少显存意外溢出的情况， 牺牲速度 (--vram-headroom 0.5)',
+                            help='强制保留 0.5 GB 空闲显存， 更频繁触发模型卸载， 减少显存意外溢出的情况， 牺牲速度 (--vram-headroom=0.5)',
                             default=saved_config.get("vram_headroom", False) if saved_config else False)
     launch_tab.add_argument('--extra_args', 
                             metavar='额外启动参数', 
@@ -216,7 +216,7 @@ def main():
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
     if args.vram_headroom:
-        command.append('--vram-headroom 0.5')
+        command.append('--vram-headroom=0.5')
     if args.use_pytorch_cross_attention:
         command.append('--use-pytorch-cross-attention')
     if args.use_sage_attention:

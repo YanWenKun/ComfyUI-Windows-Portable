@@ -104,7 +104,7 @@ def main():
     launch_tab.add_argument('--vram_headroom', 
                             metavar='Reserve VRAM Headroom', 
                             action='store_true',
-                            help='Keep at least 0.5 GB of VRAM free. Models are unloaded more often. Reduce VRAM overflow. Slower (--vram-headroom 0.5)',
+                            help='Keep at least 0.5 GB of VRAM free. Models are unloaded more often. Reduce VRAM overflow. Slower (--vram-headroom=0.5)',
                             default=saved_config.get("vram_headroom", False) if saved_config else False)
     launch_tab.add_argument('--extra_args', 
                             metavar='Additional Launch Arguments', 
@@ -177,7 +177,7 @@ def main():
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
     if args.vram_headroom:
-        command.append('--vram-headroom 0.5')
+        command.append('--vram-headroom=0.5')
     if args.use_pytorch_cross_attention:
         command.append('--use-pytorch-cross-attention')
     if args.use_sage_attention:
