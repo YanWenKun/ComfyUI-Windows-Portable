@@ -102,7 +102,7 @@ def main():
                             help='Offloads models from VRAM to RAM more frequently to mitigate VRAM leaks (--disable-smart-memory)',
                             default=saved_config.get("disable_smart_memory", False) if saved_config else False)
     launch_tab.add_argument('--vram_headroom', 
-                            metavar='Low VRAM Mode', 
+                            metavar='Reserve VRAM Headroom', 
                             action='store_true',
                             help='Keep at least 0.5 GB of VRAM free. Models are unloaded more often. Reduce VRAM overflow. Slower (--vram-headroom 0.5)',
                             default=saved_config.get("vram_headroom", False) if saved_config else False)
