@@ -136,11 +136,11 @@ def main():
                             action='store_true',
                             help='更频繁地将显存中的模型卸载到内存中， 用于缓解显存泄露 (--disable-smart-memory)',
                             default=saved_config.get("disable_smart_memory", False) if saved_config else False)
-    launch_tab.add_argument('--lowvram', 
-                            metavar='低显存模式', 
+    launch_tab.add_argument('--vram_headroom', 
+                            metavar='保留显存', 
                             action='store_true',
-                            help='更“节约”地使用显存， 牺牲速度， 仅建议显存不足时开启 (--lowvram)',
-                            default=saved_config.get("lowvram", False) if saved_config else False)
+                            help='强制保留 0.5 GB 空闲显存， 更频繁触发模型卸载， 减少显存意外溢出的情况， 牺牲速度 (--vram-headroom 0.5)',
+                            default=saved_config.get("vram_headroom", False) if saved_config else False)
     launch_tab.add_argument('--extra_args', 
                             metavar='额外启动参数', 
                             help='参数列表在 ComfyUI 的 cli_args.py， 注意添加空格 （例如 " --cpu" 启用仅 CPU 模式）',
@@ -215,8 +215,8 @@ def main():
         command.append('--fast')
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
-    if args.lowvram:
-        command.append('--lowvram')
+    if args.vram_headroom:
+        command.append('--vram-headroom 0.5')
     if args.use_pytorch_cross_attention:
         command.append('--use-pytorch-cross-attention')
     if args.use_sage_attention:

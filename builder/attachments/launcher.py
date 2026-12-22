@@ -101,11 +101,11 @@ def main():
                             action='store_true',
                             help='Offloads models from VRAM to RAM more frequently to mitigate VRAM leaks (--disable-smart-memory)',
                             default=saved_config.get("disable_smart_memory", False) if saved_config else False)
-    launch_tab.add_argument('--lowvram', 
+    launch_tab.add_argument('--vram_headroom', 
                             metavar='Low VRAM Mode', 
                             action='store_true',
-                            help='More conservative VRAM usage, reduce speed, recommended only when VRAM is insufficient (--lowvram)',
-                            default=saved_config.get("lowvram", False) if saved_config else False)
+                            help='Keep at least 0.5 GB of VRAM free. Models are unloaded more often. Reduce VRAM overflow. Slower (--vram-headroom 0.5)',
+                            default=saved_config.get("vram_headroom", False) if saved_config else False)
     launch_tab.add_argument('--extra_args', 
                             metavar='Additional Launch Arguments', 
                             help='Refer to ComfyUI’s cli_args.py, add extra launch parameters (e.g., " --cpu" for CPU-only mode), mind spaces',
@@ -176,8 +176,8 @@ def main():
         command.append('--fast')
     if args.disable_smart_memory:
         command.append('--disable-smart-memory')
-    if args.lowvram:
-        command.append('--lowvram')
+    if args.vram_headroom:
+        command.append('--vram-headroom 0.5')
     if args.use_pytorch_cross_attention:
         command.append('--use-pytorch-cross-attention')
     if args.use_sage_attention:
