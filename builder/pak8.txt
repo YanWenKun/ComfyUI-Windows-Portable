@@ -1,6 +1,6 @@
 # triton-windows version is paired with PyTorch
 # Ref: https://github.com/triton-lang/triton-windows
-triton-windows<3.8
+triton-windows<3.9
 
 # SageAttention
 https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post6/sageattention-2.2.0+cu130torch2.10.0andhigher.post6-cp310-abi3-win_amd64.whl
