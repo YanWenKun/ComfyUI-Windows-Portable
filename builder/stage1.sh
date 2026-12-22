@@ -25,11 +25,8 @@ $pip_exe install -r "$workdir"/pak2.txt
 $pip_exe install -r "$workdir"/pak3.txt
 $pip_exe install -r "$workdir"/pak4.txt
 
-# Temp-fix for ONNX Runtime on cu13
 $pip_exe install flatbuffers numpy packaging protobuf sympy
 $pip_exe install onnxruntime-gpu
-$pip_exe uninstall --yes onnxruntime-gpu
-$pip_exe install --index-url https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/ort-cuda-13-nightly/pypi/simple/ onnxruntime-gpu
 
 $pip_exe install -r "$workdir"/pak5.txt
 $pip_exe install -r "$workdir"/pak6.txt
