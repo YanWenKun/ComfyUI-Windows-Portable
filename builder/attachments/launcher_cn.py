@@ -21,7 +21,7 @@ def save_config(args):
         "disable_auto_launch": args.disable_auto_launch,
         "fast_mode": args.fast_mode,
         "disable_smart_memory": args.disable_smart_memory,
-        "lowvram": args.lowvram,
+        "vram_headroom": args.vram_headroom,
         "use_pytorch_cross_attention": args.use_pytorch_cross_attention,
         "use_sage_attention": args.use_sage_attention,
         "use_flash_attention": args.use_flash_attention,
